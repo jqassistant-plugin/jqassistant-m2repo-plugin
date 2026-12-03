@@ -3,12 +3,12 @@
   <context>
     <build>
       <name>jQAssistant Maven 2 Repository Plugin</name>
-      <timestamp>2026-11-16T16:40:09.91Z</timestamp>
+      <timestamp>2026-12-03T11:05:41.433Z</timestamp>
       <properties></properties>
     </build>
   </context>
-  <group id="jqassistant-plugin:Default" date="2026-11-16T16:40:44">
-    <group id="jqassistant-plugin-maven:Default" date="2026-11-16T16:40:44">
+  <group id="jqassistant-plugin:Default" date="2026-12-03T11:06:11">
+    <group id="jqassistant-plugin-maven:Default" date="2026-12-03T11:06:11">
       <constraint id="jqassistant-plugin-maven:GroupId">
         <description>The groupId for jQAssistant plugin Maven projects must follow the pattern 'org.jqassistant.plugin.&lt;project&gt;'.</description>
         <verificationResult>
@@ -17,7 +17,7 @@
         </verificationResult>
         <status>success</status>
         <severity level="2">major</severity>
-        <duration>68</duration>
+        <duration>77</duration>
       </constraint>
       <concept id="jqassistant-plugin-maven:ParentProject" abstract="false">
         <description>Labels all Maven projects which declare "org.jqassistant.plugin:parent" as parent module with "Parent".</description>
@@ -41,7 +41,7 @@
         </verificationResult>
         <status>success</status>
         <severity level="4">info</severity>
-        <duration>95</duration>
+        <duration>108</duration>
       </concept>
       <constraint id="jqassistant-plugin-maven:MavenModulesMustUseParentGroupId">
         <description>All Maven projects must define the same groupId as the parent of the plugin project.</description>
@@ -51,7 +51,7 @@
         </verificationResult>
         <status>success</status>
         <severity level="2">major</severity>
-        <duration>58</duration>
+        <duration>65</duration>
         <required-concept id="jqassistant-plugin-maven:ParentProject">
           <status>success</status>
         </required-concept>
@@ -64,7 +64,7 @@
         </verificationResult>
         <status>success</status>
         <severity level="2">major</severity>
-        <duration>59</duration>
+        <duration>65</duration>
         <required-concept id="jqassistant-plugin-maven:ParentProject">
           <status>success</status>
         </required-concept>
@@ -77,7 +77,7 @@
         </verificationResult>
         <status>success</status>
         <severity level="2">major</severity>
-        <duration>78</duration>
+        <duration>97</duration>
         <required-concept id="jqassistant-plugin-maven:ParentProject">
           <status>success</status>
         </required-concept>
@@ -90,14 +90,14 @@
         </verificationResult>
         <status>success</status>
         <severity level="2">major</severity>
-        <duration>134</duration>
+        <duration>155</duration>
         <required-concept id="jqassistant-plugin-maven:ParentProject">
           <status>success</status>
         </required-concept>
       </constraint>
-      <duration>668</duration>
+      <duration>749</duration>
     </group>
-    <group id="jqassistant-plugin-test:Default" date="2026-11-16T16:40:45">
+    <group id="jqassistant-plugin-test:Default" date="2026-12-03T11:06:11">
       <concept id="junit5:ParameterizedTestMethod" abstract="false">
         <description>Finds all test methods (i.e. annotated with "@org.junit.jupiter.api.ParameterizedTest") and
 labels them with "Test", "Parameterized", and "Junit5".</description>
@@ -107,7 +107,7 @@ labels them with "Test", "Parameterized", and "Junit5".</description>
         </verificationResult>
         <status>success</status>
         <severity level="4">info</severity>
-        <duration>49</duration>
+        <duration>51</duration>
       </concept>
       <concept id="junit5:TestMethod" abstract="false">
         <description>Finds all test methods (i.e. annotated with "@org.junit.jupiter.api.Test") and
@@ -117,22 +117,13 @@ labels them with "Test" and "Junit5".</description>
             <column>Test</column>
           </columns>
           <rows count="11">
-            <row key="0358edc357b02c44f8d440704402e507862a5a3ad58b2f5fb953e57b2f6feff8">
+            <row key="ccac5cabbb7e76f0262d5a6d36ab89a97360b9343e4246c61b3a878ec175164d">
               <column name="Test">
                 <element language="Java">Method</element>
-                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/ArtifactFilterTest.java" startLine="25" endLine="30">
+                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/ArtifactFilterTest.java" startLine="57" endLine="60">
                   <parent fileName="/home/runner/.m2/repository/org/jqassistant/plugin/jqassistant-m2repo-plugin/2.1.0-SNAPSHOT/jqassistant-m2repo-plugin-2.1.0-SNAPSHOT-tests.test-jar" group="org.jqassistant.plugin" name="jqassistant-m2repo-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
                 </source>
-                <value>void includesClassifier()</value>
-              </column>
-            </row>
-            <row key="a27bdc79b262968ada6305df01e333cd23ae85f1c4fd792d24aed243b3971485">
-              <column name="Test">
-                <element language="Java">Method</element>
-                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/ArtifactFilterTest.java" startLine="34" endLine="37">
-                  <parent fileName="/home/runner/.m2/repository/org/jqassistant/plugin/jqassistant-m2repo-plugin/2.1.0-SNAPSHOT/jqassistant-m2repo-plugin-2.1.0-SNAPSHOT-tests.test-jar" group="org.jqassistant.plugin" name="jqassistant-m2repo-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
-                </source>
-                <value>void excludes()</value>
+                <value>void noFilter()</value>
               </column>
             </row>
             <row key="9ca25f6e90c414760cb2430d8f51ba74eb52938feef74676386bcc367d74270f">
@@ -144,15 +135,6 @@ labels them with "Test" and "Junit5".</description>
                 <value>void modelAndArtifact()</value>
               </column>
             </row>
-            <row key="c586b196d56f92e29f364c0f29bb5d5dbcb135d586da02b9df01e2cfcdc35642">
-              <column name="Test">
-                <element language="Java">Method</element>
-                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/ArtifactFilterTest.java" startLine="41" endLine="46">
-                  <parent fileName="/home/runner/.m2/repository/org/jqassistant/plugin/jqassistant-m2repo-plugin/2.1.0-SNAPSHOT/jqassistant-m2repo-plugin-2.1.0-SNAPSHOT-tests.test-jar" group="org.jqassistant.plugin" name="jqassistant-m2repo-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
-                </source>
-                <value>void excludesClassifier()</value>
-              </column>
-            </row>
             <row key="594bd1d83f4925d82f70f013bbdab774728af12191b090cd9273225483348eb5">
               <column name="Test">
                 <element language="Java">Method</element>
@@ -160,6 +142,24 @@ labels them with "Test" and "Junit5".</description>
                   <parent fileName="/home/runner/.m2/repository/org/jqassistant/plugin/jqassistant-m2repo-plugin/2.1.0-SNAPSHOT/jqassistant-m2repo-plugin-2.1.0-SNAPSHOT-tests.test-jar" group="org.jqassistant.plugin" name="jqassistant-m2repo-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
                 </source>
                 <value>void includesAndExcludes()</value>
+              </column>
+            </row>
+            <row key="c7cf28963faa0ca29af001648799edee6512b32f22e2a1499695e6570326ab51">
+              <column name="Test">
+                <element language="Java">Method</element>
+                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/MavenCentralScanMT.java" startLine="29" endLine="32">
+                  <parent fileName="/home/runner/.m2/repository/org/jqassistant/plugin/jqassistant-m2repo-plugin/2.1.0-SNAPSHOT/jqassistant-m2repo-plugin-2.1.0-SNAPSHOT-tests.test-jar" group="org.jqassistant.plugin" name="jqassistant-m2repo-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
+                </source>
+                <value>void scanModelOnly()</value>
+              </column>
+            </row>
+            <row key="04b4afea5922861b4df2b325f5a8db30d6044f458864487c381cee8d73e29c4a">
+              <column name="Test">
+                <element language="Java">Method</element>
+                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/ArtifactSearchResultScannerIT.java" startLine="61" endLine="62">
+                  <parent fileName="/home/runner/.m2/repository/org/jqassistant/plugin/jqassistant-m2repo-plugin/2.1.0-SNAPSHOT/jqassistant-m2repo-plugin-2.1.0-SNAPSHOT-tests.test-jar" group="org.jqassistant.plugin" name="jqassistant-m2repo-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
+                </source>
+                <value>void modelOnly()</value>
               </column>
             </row>
             <row key="a10ff08a5f87e169a6c2a71112e7fd9b7abf9ea8631dfe7443e8567930419350">
@@ -180,13 +180,31 @@ labels them with "Test" and "Junit5".</description>
                 <value>void scan()</value>
               </column>
             </row>
-            <row key="c7cf28963faa0ca29af001648799edee6512b32f22e2a1499695e6570326ab51">
+            <row key="0358edc357b02c44f8d440704402e507862a5a3ad58b2f5fb953e57b2f6feff8">
               <column name="Test">
                 <element language="Java">Method</element>
-                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/MavenCentralScanMT.java" startLine="29" endLine="32">
+                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/ArtifactFilterTest.java" startLine="25" endLine="30">
                   <parent fileName="/home/runner/.m2/repository/org/jqassistant/plugin/jqassistant-m2repo-plugin/2.1.0-SNAPSHOT/jqassistant-m2repo-plugin-2.1.0-SNAPSHOT-tests.test-jar" group="org.jqassistant.plugin" name="jqassistant-m2repo-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
                 </source>
-                <value>void scanModelOnly()</value>
+                <value>void includesClassifier()</value>
+              </column>
+            </row>
+            <row key="a27bdc79b262968ada6305df01e333cd23ae85f1c4fd792d24aed243b3971485">
+              <column name="Test">
+                <element language="Java">Method</element>
+                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/ArtifactFilterTest.java" startLine="34" endLine="37">
+                  <parent fileName="/home/runner/.m2/repository/org/jqassistant/plugin/jqassistant-m2repo-plugin/2.1.0-SNAPSHOT/jqassistant-m2repo-plugin-2.1.0-SNAPSHOT-tests.test-jar" group="org.jqassistant.plugin" name="jqassistant-m2repo-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
+                </source>
+                <value>void excludes()</value>
+              </column>
+            </row>
+            <row key="c586b196d56f92e29f364c0f29bb5d5dbcb135d586da02b9df01e2cfcdc35642">
+              <column name="Test">
+                <element language="Java">Method</element>
+                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/ArtifactFilterTest.java" startLine="41" endLine="46">
+                  <parent fileName="/home/runner/.m2/repository/org/jqassistant/plugin/jqassistant-m2repo-plugin/2.1.0-SNAPSHOT/jqassistant-m2repo-plugin-2.1.0-SNAPSHOT-tests.test-jar" group="org.jqassistant.plugin" name="jqassistant-m2repo-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
+                </source>
+                <value>void excludesClassifier()</value>
               </column>
             </row>
             <row key="e2550513313425d79d7a265c9951bfa7da18887a9654e3bd076c7bee95dabac8">
@@ -198,24 +216,6 @@ labels them with "Test" and "Junit5".</description>
                 <value>void scanWithCustomDirectory()</value>
               </column>
             </row>
-            <row key="04b4afea5922861b4df2b325f5a8db30d6044f458864487c381cee8d73e29c4a">
-              <column name="Test">
-                <element language="Java">Method</element>
-                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/ArtifactSearchResultScannerIT.java" startLine="61" endLine="62">
-                  <parent fileName="/home/runner/.m2/repository/org/jqassistant/plugin/jqassistant-m2repo-plugin/2.1.0-SNAPSHOT/jqassistant-m2repo-plugin-2.1.0-SNAPSHOT-tests.test-jar" group="org.jqassistant.plugin" name="jqassistant-m2repo-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
-                </source>
-                <value>void modelOnly()</value>
-              </column>
-            </row>
-            <row key="ccac5cabbb7e76f0262d5a6d36ab89a97360b9343e4246c61b3a878ec175164d">
-              <column name="Test">
-                <element language="Java">Method</element>
-                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/ArtifactFilterTest.java" startLine="57" endLine="60">
-                  <parent fileName="/home/runner/.m2/repository/org/jqassistant/plugin/jqassistant-m2repo-plugin/2.1.0-SNAPSHOT/jqassistant-m2repo-plugin-2.1.0-SNAPSHOT-tests.test-jar" group="org.jqassistant.plugin" name="jqassistant-m2repo-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
-                </source>
-                <value>void noFilter()</value>
-              </column>
-            </row>
           </rows>
         </result>
         <verificationResult>
@@ -224,7 +224,7 @@ labels them with "Test" and "Junit5".</description>
         </verificationResult>
         <status>success</status>
         <severity level="4">info</severity>
-        <duration>55</duration>
+        <duration>65</duration>
       </concept>
       <concept id="junit5:TestTemplateMethod" abstract="false">
         <description>Labels all methods annotated by "@org.junit.jupiter.api.TestTemplate"
@@ -235,7 +235,7 @@ with "Junit5", "Test" and "Template".</description>
         </verificationResult>
         <status>success</status>
         <severity level="4">info</severity>
-        <duration>64</duration>
+        <duration>56</duration>
       </concept>
       <concept id="junit5:RepeatedTestMethod" abstract="false">
         <description>Finds all test methods (i.e. annotated with "@org.junit.jupiter.api.RepeatedTest") and
@@ -256,16 +256,16 @@ labels them with "Test", "Repeated", and "Junit5".</description>
             <column>TestMethods</column>
           </columns>
           <rows count="4">
-            <row key="044de0c91365149cc374f2e84e975ca4692af1b56ea403162137c1f2f755b566">
+            <row key="ff54e2b4de36ffcb42c7045453c0bb6cef31cb5862516859447c1e35f5648983">
               <column name="TestClass">
                 <element language="Java">Type</element>
-                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/MavenCentralScanMT.java">
+                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/ArtifactSearchResultScannerIT.java">
                   <parent fileName="/home/runner/.m2/repository/org/jqassistant/plugin/jqassistant-m2repo-plugin/2.1.0-SNAPSHOT/jqassistant-m2repo-plugin-2.1.0-SNAPSHOT-tests.test-jar" group="org.jqassistant.plugin" name="jqassistant-m2repo-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
                 </source>
-                <value>org.jqassistant.plugin.m2repo.test.scanner.MavenCentralScanMT</value>
+                <value>org.jqassistant.plugin.m2repo.test.scanner.ArtifactSearchResultScannerIT</value>
               </column>
               <column name="TestMethods">
-                <value>void scanModelOnly()</value>
+                <value>void modelAndArtifact(), void modelOnly()</value>
               </column>
             </row>
             <row key="d8e8b67a5317d0af69c2275d46a07ba2bb41fa4e5fe9ce2081bb597aa02e35b2">
@@ -292,16 +292,16 @@ labels them with "Test", "Repeated", and "Junit5".</description>
                 <value>void includes(), void includesClassifier(), void excludes(), void excludesClassifier(), void includesAndExcludes(), void noFilter()</value>
               </column>
             </row>
-            <row key="ff54e2b4de36ffcb42c7045453c0bb6cef31cb5862516859447c1e35f5648983">
+            <row key="044de0c91365149cc374f2e84e975ca4692af1b56ea403162137c1f2f755b566">
               <column name="TestClass">
                 <element language="Java">Type</element>
-                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/ArtifactSearchResultScannerIT.java">
+                <source fileName="/org/jqassistant/plugin/m2repo/test/scanner/MavenCentralScanMT.java">
                   <parent fileName="/home/runner/.m2/repository/org/jqassistant/plugin/jqassistant-m2repo-plugin/2.1.0-SNAPSHOT/jqassistant-m2repo-plugin-2.1.0-SNAPSHOT-tests.test-jar" group="org.jqassistant.plugin" name="jqassistant-m2repo-plugin" type="test-jar" version="2.1.0-SNAPSHOT" classifier="tests"></parent>
                 </source>
-                <value>org.jqassistant.plugin.m2repo.test.scanner.ArtifactSearchResultScannerIT</value>
+                <value>org.jqassistant.plugin.m2repo.test.scanner.MavenCentralScanMT</value>
               </column>
               <column name="TestMethods">
-                <value>void modelAndArtifact(), void modelOnly()</value>
+                <value>void scanModelOnly()</value>
               </column>
             </row>
           </rows>
@@ -312,7 +312,7 @@ labels them with "Test", "Repeated", and "Junit5".</description>
         </verificationResult>
         <status>success</status>
         <severity level="4">info</severity>
-        <duration>69</duration>
+        <duration>80</duration>
         <required-concept id="junit5:ParameterizedTestMethod">
           <status>success</status>
         </required-concept>
@@ -334,7 +334,7 @@ labels them with "Test", "Repeated", and "Junit5".</description>
         </verificationResult>
         <status>success</status>
         <severity level="4">info</severity>
-        <duration>75</duration>
+        <duration>88</duration>
         <required-concept id="junit5:TestClass">
           <status>success</status>
         </required-concept>
@@ -347,14 +347,14 @@ labels them with "Test", "Repeated", and "Junit5".</description>
         </verificationResult>
         <status>success</status>
         <severity level="2">major</severity>
-        <duration>22</duration>
+        <duration>24</duration>
         <required-concept id="jqassistant-plugin-test:IT">
           <status>success</status>
         </required-concept>
       </constraint>
-      <duration>418</duration>
+      <duration>448</duration>
     </group>
-    <group id="jqassistant-plugin-plugin:Default" date="2026-11-16T16:40:45">
+    <group id="jqassistant-plugin-plugin:Default" date="2026-12-03T11:06:12">
       <concept id="neo4j:Procedure" abstract="false">
         <description>Labels all types annotated with "@org.neo4j.procedure.Procedure" with `Neo4j` and `Procedure`.</description>
         <verificationResult>
@@ -363,7 +363,7 @@ labels them with "Test", "Repeated", and "Junit5".</description>
         </verificationResult>
         <status>success</status>
         <severity level="4">info</severity>
-        <duration>37</duration>
+        <duration>38</duration>
       </concept>
       <concept id="jqassistant-plugin-plugin:PluginDescriptor" abstract="false">
         <description>Labels jQAssistant plugin descriptor files with `jQAssistant` and `PluginDescriptor`.</description>
@@ -395,7 +395,7 @@ labels them with "Test", "Repeated", and "Junit5".</description>
         </verificationResult>
         <status>success</status>
         <severity level="4">info</severity>
-        <duration>39</duration>
+        <duration>46</duration>
       </concept>
       <concept id="jqassistant-plugin-plugin:PluginRegistersProcedure" abstract="false">
         <description>Creates a `REGISTERS` relation between all procedure class elements of the jQAssistant plugin
@@ -406,7 +406,7 @@ labels them with "Test", "Repeated", and "Junit5".</description>
         </verificationResult>
         <status>success</status>
         <severity level="4">info</severity>
-        <duration>137</duration>
+        <duration>136</duration>
         <required-concept id="jqassistant-plugin-plugin:PluginDescriptor">
           <status>success</status>
         </required-concept>
@@ -419,7 +419,7 @@ labels them with "Test", "Repeated", and "Junit5".</description>
         </verificationResult>
         <status>success</status>
         <severity level="2">major</severity>
-        <duration>44</duration>
+        <duration>37</duration>
         <required-concept id="neo4j:Procedure">
           <status>success</status>
         </required-concept>
@@ -436,7 +436,7 @@ labels them with "Test", "Repeated", and "Junit5".</description>
         </verificationResult>
         <status>success</status>
         <severity level="4">info</severity>
-        <duration>36</duration>
+        <duration>53</duration>
       </concept>
       <concept id="jqassistant-plugin-plugin:PluginRegistersUserFunction" abstract="false">
         <description>Creates a `REGISTERS` relation between all function class elements of the jQAssistant plugin
@@ -447,7 +447,7 @@ labels them with "Test", "Repeated", and "Junit5".</description>
         </verificationResult>
         <status>success</status>
         <severity level="4">info</severity>
-        <duration>120</duration>
+        <duration>116</duration>
         <required-concept id="jqassistant-plugin-plugin:PluginDescriptor">
           <status>success</status>
         </required-concept>
@@ -476,14 +476,14 @@ labels them with "Test", "Repeated", and "Junit5".</description>
         </verificationResult>
         <status>success</status>
         <severity level="3">minor</severity>
-        <duration>113</duration>
+        <duration>118</duration>
         <required-concept id="jqassistant-plugin-plugin:PluginDescriptor">
           <status>success</status>
         </required-concept>
       </constraint>
-      <duration>609</duration>
+      <duration>665</duration>
     </group>
-    <group id="jqassistant-plugin-package:Default" date="2026-11-16T16:40:46">
+    <group id="jqassistant-plugin-package:Default" date="2026-12-03T11:06:13">
       <concept id="java:GeneratedLombokType" abstract="false">
         <description>Labels types generated by Lombok as 'Generated' (requires 'lombok.addLombokGeneratedAnnotation=true' in 'lombok.config').</description>
         <result>
@@ -504,7 +504,7 @@ labels them with "Test", "Repeated", and "Junit5".</description>
         </verificationResult>
         <status>success</status>
         <severity level="3">minor</severity>
-        <duration>40</duration>
+        <duration>42</duration>
       </concept>
       <concept id="java:GeneratedType" abstract="false">
         <description>Reports the count of types labeled with `Generated`, grouped by containing artifact.</description>
@@ -527,13 +527,13 @@ labels them with "Test", "Repeated", and "Junit5".</description>
         </verificationResult>
         <status>success</status>
         <severity level="2">major</severity>
-        <duration>90</duration>
+        <duration>86</duration>
         <required-concept id="java:GeneratedType">
           <status>success</status>
         </required-concept>
       </constraint>
-      <duration>147</duration>
+      <duration>159</duration>
     </group>
-    <duration>149</duration>
+    <duration>162</duration>
   </group>
 </jqassistant-report>
