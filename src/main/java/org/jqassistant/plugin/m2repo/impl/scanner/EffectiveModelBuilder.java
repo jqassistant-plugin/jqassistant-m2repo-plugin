@@ -5,10 +5,10 @@ import java.io.IOException;
 import java.lang.reflect.Field;
 import java.util.Collection;
 
-import com.buschmais.jqassistant.plugin.maven3.api.scanner.EffectiveModel;
 import com.buschmais.jqassistant.plugin.maven3.api.scanner.PomModelBuilder;
 import com.buschmais.jqassistant.plugin.maven3.api.scanner.RawModelBuilder;
 
+import lombok.extern.slf4j.Slf4j;
 import org.apache.maven.model.Dependency;
 import org.apache.maven.model.Model;
 import org.apache.maven.model.Parent;
@@ -22,15 +22,12 @@ import org.eclipse.aether.artifact.DefaultArtifact;
 import org.eclipse.aether.resolution.ArtifactResolutionException;
 import org.eclipse.aether.resolution.ArtifactResult;
 import org.jqassistant.plugin.m2repo.api.ArtifactProvider;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of a POM model builder which resolves the effective model.
  */
+@Slf4j
 public class EffectiveModelBuilder implements PomModelBuilder {
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(EffectiveModelBuilder.class);
 
     private final ModelResolverImpl modelResolver;
     private final RawModelBuilder rawModelBuilder;
@@ -40,7 +37,7 @@ public class EffectiveModelBuilder implements PomModelBuilder {
      * Constructor.
      *
      * @param artifactProvider
-     *            The artifact provider.
+     *     The artifact provider.
      */
     public EffectiveModelBuilder(ArtifactProvider artifactProvider) {
         this.modelResolver = new ModelResolverImpl(artifactProvider);
@@ -57,12 +54,13 @@ public class EffectiveModelBuilder implements PomModelBuilder {
         req.setSystemProperties(System.getProperties());
         builder.setModelValidator(new ModelValidatorImpl());
         try {
-            return new EffectiveModel(builder.build(req).getEffectiveModel());
+            return builder.build(req)
+                .getEffectiveModel();
         } catch (ModelBuildingException e) {
-            LOGGER.debug("Cannot build effective model for " + pomFile.getAbsolutePath(), e);
-            LOGGER.warn("Building model for '{}' reported errors: {}", pomFile.getAbsolutePath(), e.getProblems());
+            log.debug("Cannot build effective model for " + pomFile.getAbsolutePath(), e);
+            log.warn("Building model for '{}' reported errors: {}", pomFile.getAbsolutePath(), e.getProblems());
         }
-        LOGGER.warn("Using raw model for " + pomFile.getAbsolutePath());
+        log.warn("Using raw model for {}", pomFile.getAbsolutePath());
         return rawModelBuilder.getModel(pomFile);
     }
 
@@ -87,25 +85,26 @@ public class EffectiveModelBuilder implements PomModelBuilder {
          * Clear a relevant fields contained in the {@link ModelProblemCollector} to suppress errors.
          *
          * @param problems
-         *            The problems.
+         *     The problems.
          * @param field
-         *            The field to clear.
+         *     The field to clear.
          * @param logValue
-         *            `true` if the value shall be logged.
+         *     `true` if the value shall be logged.
          */
         private void clearProblems(ModelProblemCollector problems, String field, boolean logValue) {
             try {
-                Field problemsList = problems.getClass().getDeclaredField(field);
+                Field problemsList = problems.getClass()
+                    .getDeclaredField(field);
                 problemsList.setAccessible(true);
                 Collection<?> value = (Collection<?>) problemsList.get(problems);
                 if (!value.isEmpty()) {
                     if (logValue) {
-                        LOGGER.warn("Problems have been detected while validating POM model: {}.", value);
+                        log.warn("Problems have been detected while validating POM model: {}.", value);
                     }
                     value.clear();
                 }
             } catch (ReflectiveOperationException e) {
-                LOGGER.warn("Cannot access field " + field, e);
+                log.warn("Cannot access field " + field, e);
             }
         }
     }
@@ -113,15 +112,15 @@ public class EffectiveModelBuilder implements PomModelBuilder {
     /**
      * A {@link ModelResolver} implementation.
      */
-    public class ModelResolverImpl implements ModelResolver {
+    public static class ModelResolverImpl implements ModelResolver {
 
-        private ArtifactProvider artifactProvider;
+        private final ArtifactProvider artifactProvider;
 
         /**
          * Constructor.
          *
          * @param artifactProvider
-         *      The {@link ArtifactProvider}
+         *     The {@link ArtifactProvider}
          */
         public ModelResolverImpl(ArtifactProvider artifactProvider) {
             this.artifactProvider = artifactProvider;
@@ -136,7 +135,8 @@ public class EffectiveModelBuilder implements PomModelBuilder {
             } catch (ArtifactResolutionException e) {
                 throw new UnresolvableModelException("Cannot resolve artifact.", groupId, artifactId, version, e);
             }
-            final File file = artifactResult.getArtifact().getFile();
+            final File file = artifactResult.getArtifact()
+                .getFile();
             return new FileModelSource(file);
         }
 
