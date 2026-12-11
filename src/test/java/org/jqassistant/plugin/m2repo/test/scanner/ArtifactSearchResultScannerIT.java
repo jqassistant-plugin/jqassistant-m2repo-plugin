@@ -22,7 +22,6 @@ import org.jqassistant.plugin.m2repo.impl.scanner.ArtifactSearchResultScanner;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static java.util.Arrays.asList;
 import static java.util.stream.Collectors.toList;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
@@ -66,16 +65,18 @@ class ArtifactSearchResultScannerIT extends AbstractMavenRepositoryIT {
             scanArtifacts, true);
         try {
             startServer("1");
-            store.beginTransaction();
             ArtifactInfo artifactInfo = new ArtifactInfo();
             artifactInfo.setFieldValue(MAVEN.GROUP_ID, GROUP_ID);
             artifactInfo.setFieldValue(MAVEN.ARTIFACT_ID, ARTIFACT_ID_XO_API);
             artifactInfo.setFieldValue(MAVEN.VERSION, VERSION);
             artifactInfo.setFieldValue(MAVEN.PACKAGING, PACKAGING_JAR);
-            List<ArtifactInfo> artifactInfos = asList(artifactInfo);
+            List<ArtifactInfo> artifactInfos = List.of(artifactInfo);
 
+            store.beginTransaction();
             resultScanner.scan(new ArtifactSearchResult(artifactInfos, artifactInfos.size()), repositoryDescriptor);
+            store.commitTransaction();
 
+            store.beginTransaction();
             assertThat("Expecting a directory for the local Maven repository.", new File(localRepositoryDirectory, "localhost/" + REPO_SERVER_PORT).exists(),
                 equalTo(true));
             // Verify model
@@ -110,9 +111,9 @@ class ArtifactSearchResultScannerIT extends AbstractMavenRepositoryIT {
             assertThat(((MavenSnapshotDescriptor) artifact).getLastModified(), equalTo(LAST_MODIFIED));
             assertThat(model.getDescribes()
                 .contains(artifact), equalTo(true));
-            assertThat(artifact.getDependencies()
+            assertThat(model.getDeclaresDependencies()
                 .stream()
-                .map(dependsOn -> dependsOn.getDependency())
+                .map(MavenDependencyDescriptor::getToArtifact)
                 .map(a -> a.getGroup() + ":" + a.getName())
                 .collect(toList()), hasItems("javax.validation:validation-api", "com.google.guava:guava", "junit:junit", "org.hamcrest:hamcrest-library"));
             // Verify GAV
